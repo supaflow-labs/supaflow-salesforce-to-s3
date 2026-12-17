@@ -1,3 +1,15 @@
+# Salesforce to S3 (Lambda + Step Functions)
+
+Export every queryable Salesforce object to S3 as CSV on a schedule using **Salesforce Bulk API 2.0**,
+**AWS Lambda**, and **AWS Step Functions**.
+
+- A daily/hourly schedule only **starts** a run.
+- The run itself is orchestrated by Step Functions until completion.
+- Output is partitioned for easy downstream consumption (Athena/Glue/Spark/Databricks).
+
+Follow [Supaflow Data’s Salesforce to S3 walkthrough](https://www.supa-flow.io/docs/blog/salesforce-to-s3-serverless-export)
+to deploy the pipeline in your AWS account and query the results in Athena.
+You can run it without a Supaflow account.
 
 ## Table of Contents
 
@@ -19,19 +31,6 @@
 - [Advanced Configuration](#advanced-configuration)
 - [FAQ](#faq)
 - [License](#license)
-
-
-# Salesforce to S3 (Lambda + Step Functions)
-
-Exports every queryable Salesforce object to S3 as CSV on a schedule using **Salesforce Bulk API 2.0**,
-**AWS Lambda**, and **AWS Step Functions**.
-
-- A daily/hourly schedule only **starts** a run.
-- The run itself is orchestrated by Step Functions until completion.
-- Output is partitioned for easy downstream consumption (Athena/Glue/Spark/Databricks).
-
-If you want a “batteries included” Salesforce → S3 export with minimal infrastructure and sane defaults,
-this repo is meant to be copy/paste deployable.
 
 ## Why you'll like this
 
